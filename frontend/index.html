@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Kickz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@380;520;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/">AI Kickz</a>
+    <nav class="site-nav">
+      <a href="/" aria-current="page">Floor</a>
+      <button type="button" class="bag-link" id="open-cart">Bag <span id="bag-count">0</span></button>
+      <a href="/admin">Stockroom</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="checkout-banner" id="checkout-banner" hidden></p>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">House catalog</p>
+        <h1>A short list of shoes worth the rotation.</h1>
+        <p class="lede">AI Kickz keeps the floor small: a few pairs, real sizes, and stock you can actually check.</p>
+      </div>
+      <aside class="hero-ticket" id="featured" hidden>
+        <p class="eyebrow">On the rack</p>
+        <p class="ticket-brand" id="featured-brand"></p>
+        <p class="ticket-name" id="featured-name"></p>
+        <p class="ticket-price" id="featured-price"></p>
+      </aside>
+    </section>
+
+    <section class="floor" aria-labelledby="floor-heading">
+      <div class="floor-bar">
+        <h2 id="floor-heading">The floor</h2>
+        <form class="search" id="search-form" role="search">
+          <label class="visually-hidden" for="search-input">Search shoes</label>
+          <input id="search-input" name="q" type="search" placeholder="Search name, brand, or notes" autocomplete="off">
+        </form>
+      </div>
+      <div class="chips" id="brand-chips"></div>
+      <p class="status" id="status" role="status"></p>
+      <div class="grid" id="product-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="product-dialog">
+    <form method="dialog">
+      <p class="eyebrow" id="dialog-brand"></p>
+      <h3 id="dialog-name"></h3>
+      <p class="dialog-price" id="dialog-price"></p>
+      <p id="dialog-description"></p>
+      <p><span class="meta-label">Sizes</span> <span id="dialog-sizes"></span></p>
+      <p><span class="meta-label">Stock</span> <span id="dialog-stock"></span></p>
+      <label class="field" for="dialog-size">Size</label>
+      <select id="dialog-size"></select>
+      <p class="status" id="dialog-status" role="status"></p>
+      <button class="button" type="button" id="add-to-bag">Add to bag</button>
+      <button class="button-quiet" type="submit" value="close">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="cart-dialog">
+    <form class="form" id="cart-form">
+      <p class="eyebrow">Your bag</p>
+      <h3>Checkout</h3>
+      <div id="cart-lines"></div>
+      <p class="dialog-price" id="cart-total"></p>
+      <label for="cart-name">Name</label>
+      <input id="cart-name" name="name" autocomplete="name" required maxlength="120">
+      <label for="cart-email">Email</label>
+      <input id="cart-email" name="email" type="email" autocomplete="email" required maxlength="200">
+      <p class="status" id="cart-status" role="status"></p>
+      <div class="form-actions">
+        <button class="button" type="submit" id="checkout-button">Checkout</button>
+        <button class="button-quiet" type="button" id="close-cart">Keep browsing</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>AI Kickz · local catalog</p>
+  </footer>
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

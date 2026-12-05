@@ -1,0 +1,1 @@
+"""AI Kickz backend package."""

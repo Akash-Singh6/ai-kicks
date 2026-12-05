@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Kickz · Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@380;520;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/">AI Kickz</a>
+    <nav class="site-nav">
+      <a href="/">Floor</a>
+      <a href="/admin" aria-current="page">Stockroom</a>
+    </nav>
+  </header>
+
+  <main class="login-shell">
+    <form class="panel form login-card" id="login-form">
+      <p class="eyebrow">Stockroom</p>
+      <h1>Sign in to the desk.</h1>
+      <p class="lede">Staff only. Customers stay on the floor.</p>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <p class="status" id="login-status" role="status">Checking access…</p>
+      <button class="button" id="login-button" type="submit" disabled>Enter stockroom</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>AI Kickz · stockroom</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="/session.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Kickz · Stockroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@380;520;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/">AI Kickz</a>
+    <nav class="site-nav">
+      <a href="/">Floor</a>
+      <a href="/admin" aria-current="page">Stockroom</a>
+    </nav>
+  </header>
+
+  <main class="admin">
+    <p class="status" id="gate" role="status">Checking access…</p>
+
+    <div id="dashboard" hidden>
+      <div class="admin-bar">
+        <div class="admin-intro">
+          <p class="eyebrow">Stockroom</p>
+          <h1>Add a pair, correct the price, ship what was paid.</h1>
+        </div>
+        <div class="session-line">
+          <span id="session-email"></span>
+          <button class="button-quiet" id="sign-out" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Stockroom">
+        <button class="tab" id="tab-products" type="button" role="tab" aria-selected="true" aria-controls="panel-products">Products</button>
+        <button class="tab" id="tab-orders" type="button" role="tab" aria-selected="false" aria-controls="panel-orders" tabindex="-1">Orders</button>
+      </div>
+
+      <div id="panel-products" role="tabpanel" aria-labelledby="tab-products">
+        <div class="admin-layout">
+          <form class="panel form" id="product-form">
+            <h2 id="form-title">New pair</h2>
+            <input type="hidden" id="product-id">
+
+            <label for="name">Name</label>
+            <input id="name" name="name" required maxlength="120">
+
+            <label for="brand">Brand</label>
+            <input id="brand" name="brand" required maxlength="80">
+
+            <div class="split">
+              <div>
+                <label for="price">Price (USD)</label>
+                <input id="price" name="price" type="number" min="0.01" step="0.01" required>
+              </div>
+              <div>
+                <label for="stock">Stock</label>
+                <input id="stock" name="stock" type="number" min="0" step="1" value="0" required>
+              </div>
+            </div>
+
+            <label for="sizes">Sizes</label>
+            <input id="sizes" name="sizes" placeholder="8, 9, 10, 11" maxlength="200">
+
+            <label for="image">Photo</label>
+            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <p class="hint">JPEG, PNG, WebP, or GIF, up to 5 MB. Uploads go to Supabase Storage.</p>
+            <img class="image-preview" id="image-preview" alt="" hidden>
+
+            <label for="description">Notes</label>
+            <textarea id="description" name="description" rows="4" maxlength="2000"></textarea>
+
+            <p class="status" id="form-status" role="status"></p>
+            <div class="form-actions">
+              <button class="button" id="save-button" type="submit">Add to floor</button>
+              <button class="button button-quiet" id="reset-button" type="button">Clear</button>
+            </div>
+          </form>
+
+          <section class="panel" aria-labelledby="inventory-heading">
+            <h2 id="inventory-heading">Inventory</h2>
+            <p class="status" id="list-status" role="status"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pair</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+        <section class="panel">
+          <h2>Orders</h2>
+          <p class="status" id="orders-status" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>AI Kickz · stockroom</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="/session.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

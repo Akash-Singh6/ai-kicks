@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/*.db
+.env
+.env.local
+.DS_Store
+
+# Dependencies & local build artifacts
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
